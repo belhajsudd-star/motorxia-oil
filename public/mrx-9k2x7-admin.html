@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Private Access</title><style>body{background:#0f172a;color:#fff;font-family:sans-serif;text-align:center;padding:30px}input,button,select{padding:12px;margin:5px;border-radius:8px;border:none;width:90%;max-width:300px}button{background:#f59e0b;font-weight:bold;cursor:pointer}.card{background:#1e293b;padding:15px;border-radius:12px;margin:10px;display:inline-block;width:130px}table{width:100%;background:#1e293b;border-radius:10px;margin-top:15px}td,th{padding:8px;font-size:13px}</style></head><body>
+<div id="login"><h2>Private Access</h2><input type="password" id="pass" placeholder="كلمة السر"><br><button onclick="check()">Enter</button><p id="err"></p></div>
+<div id="dash" style="display:none"><h2>Motorxia Dashboard</h2><button onclick="logout()">Logout</button>
+<div><div class="card">Total Orders<br><b>0</b></div><div class="card">Revenue<br><b>0 DH</b></div><div class="card">Messages<br><b>0</b></div><div class="card">Products<br><b>3</b></div></div>
+<h3>زيد منتج</h3><input id="n" placeholder="اسم المنتج"><input id="pr" placeholder="الثمن"><button onclick="add()">Add Product</button><div id="list"></div>
+<h3>الطلبات</h3><table><tr><th>الاسم</th><th>المنتج</th><th>الثمن</th><th>الحالة</th></tr><tr><td>-</td><td>SAE 40</td><td>120 DH</td><td><select><option>New</option><option>Confirmed</option><option>Shipped</option><option>Delivered</option></select></td></tr></table></div>
+<script>
+let tries=0;
+function check(){if(document.getElementById('pass').value==='Motorxia2026!'){sessionStorage.setItem('ok','1');show()}else{tries++;document.getElementById('err').innerText='كلمة السر غالطة - محاولة '+tries+'/3';if(tries>=3){document.getElementById('err').innerText='حاول من بعد 5 دقايق';}}}
+function show(){document.getElementById('login').style.display='none';document.getElementById('dash').style.display='block'}
+function logout(){sessionStorage.removeItem('ok');location.reload()}
+function add(){let n=document.getElementById('n').value;let pr=document.getElementById('pr').value;if(n){document.getElementById('list').innerHTML+='<p>'+n+' - '+pr+' DH</p>';}}
+if(sessionStorage.getItem('ok')==='1')show();
+</script></body></html>
