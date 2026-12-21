@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import Admin from './pages/Admin';
 import {
   ArrowLeft,
   ArrowRight,
@@ -62,6 +63,7 @@ interface SubmittedOrder {
 }
 
 export default function App() {
+  if (window.location.pathname === '/mrx-9k2x7-admin') return <Admin />;
   const [lang, setLang] = useState<Language>('fr');
   const [view, setView] = useState<ViewId>('accueil');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
